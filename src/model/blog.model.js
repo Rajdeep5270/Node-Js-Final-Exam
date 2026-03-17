@@ -2,9 +2,9 @@ const mongoose = require("mongoose");
 
 const blogSchema = mongoose.Schema(
   {
-    title: { type: String, required: true, trim: true },
-    content: { type: String, required: true, trim: true },
-    category: { type: String, required: true, trim: true },
+    title: { type: String, required: true },
+    content: { type: String, required: true },
+    category: { type: String, required: true },
     authorId: { type: mongoose.Types.ObjectId, ref: "Author", required: true },
     isPublished: {
       type: Boolean,

@@ -12,6 +12,8 @@ module.exports.MSG = {
     // Authentication
     UNAUTHORIZED: "You are not authorized to perform this action.",
     TOKEN_EXPIRED: "Your session has expired. Please log in again.",
+    TOKEN_REQUIRED: "Token required",
+    INVALID_TOKEN: "Invalid token",
 
     // Blog / Posts
     POST_CREATE_SUCCESS: "Your post has been published successfully.",

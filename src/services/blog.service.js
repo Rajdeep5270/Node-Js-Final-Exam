@@ -3,47 +3,67 @@ const Blog = require("../model/blog.model");
 module.exports = class BlogService {
   // create blog
   async create(data) {
-    return await Blog.create(data);
+    try {
+      return await Blog.create(data);
+    } catch (err) {
+      console.log("Error : ", err);
+    }
   }
 
   // get all blogs
   async list(authorId, category) {
-    const filter = {
-      authorId,
-      isDeleted: false,
-    };
+    try {
+      const filter = {
+        authorId,
+        isDeleted: false,
+      };
 
-    if (category) {
-      filter.category = category;
+      if (category) {
+        filter.category = category;
+      }
+
+      return await Blog.find(filter).sort({ createdAt: -1 });
+    } catch (err) {
+      console.log("Error : ", err);
     }
-
-    return await Blog.find(filter).sort({ createdAt: -1 });
   }
 
   // get single blog
   async getById(blogId, authorId) {
-    return await Blog.findOne({
-      _id: blogId,
-      authorId,
-      isDeleted: false,
-    });
+    try {
+      return await Blog.findOne({
+        _id: blogId,
+        authorId,
+        isDeleted: false,
+      });
+    } catch (err) {
+      console.log("Error : ", err);
+    }
   }
 
   // update blog
   async update(blogId, authorId, data) {
-    return await Blog.findOneAndUpdate(
-      { _id: blogId, authorId, isDeleted: false },
-      data,
-      { new: true, runValidators: true },
-    );
+    try {
+      return await Blog.findOneAndUpdate(
+        { _id: blogId, authorId, isDeleted: false },
+        data,
+        { new: true, runValidators: true },
+      );
+    } catch (err) {
+      console.log("Error : ", err);
+    }
   }
 
   // delete blog (soft delete)
   async softDelete(blogId, authorId) {
-    return await Blog.findOneAndUpdate(
-      { _id: blogId, authorId, isDeleted: false },
-      { isDeleted: true },
-      { new: true },
-    );
+    try {
+      return await Blog.findOneAndUpdate(
+        { _id: blogId, authorId, isDeleted: false },
+        { isDeleted: true },
+        { new: true },
+      );
+    } catch (err) {
+      console.log("Error : ", err);
+    }
   }
 };

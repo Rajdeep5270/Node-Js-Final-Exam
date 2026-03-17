@@ -7,6 +7,8 @@ const blogService = new BlogService();
 // create blog
 module.exports.createBlog = async (req, res) => {
   try {
+    req.body.authorId = req.authorId;
+
     const blog = await blogService.create(req.body);
 
     if (!blog) {

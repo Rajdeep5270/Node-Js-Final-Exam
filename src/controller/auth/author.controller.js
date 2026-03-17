@@ -52,7 +52,7 @@ module.exports.login = async (req, res) => {
         .json(errorResponse(401, true, MSG.INVALID_CREDENTIALS));
     }
 
-    const isMatch = await bcrypt.compare(password, author.password);
+    const isMatch = await bcrypt.compare(req.body.password, author.password);
 
     if (!isMatch) {
       return res
@@ -61,7 +61,7 @@ module.exports.login = async (req, res) => {
     }
 
     const payload = {
-      id: author._id,
+      authorId: author._id,
     };
 
     const token = jwt.sign(payload, process.env.JWT_SECRET_KEY, {
@@ -71,7 +71,6 @@ module.exports.login = async (req, res) => {
     return res.status(200).json(
       successResponse(200, false, MSG.AUTHOR_LOGIN_SUCCESS, {
         token,
-        author,
       }),
     );
   } catch (err) {
