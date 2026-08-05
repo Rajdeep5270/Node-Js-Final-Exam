@@ -180,9 +180,8 @@ This project is licensed under the ISC License - see the [LICENSE](LICENSE) file
 
 ## 📞 Contact
 
-- **Author**: Jaynesh Sarkar
-- **GitHub**: [https://github.com/SJaynesh](https://github.com/SJaynesh)
-- **Mobile**: +91-9825476060
+- **Author**: Rajdeep Singh Shekhawat
+- **GitHub**: [https://github.com/Rajdeep5270](https://github.com/Rajdeep5270)
 
 ---
 
